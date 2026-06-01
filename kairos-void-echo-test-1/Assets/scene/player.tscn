@@ -1,0 +1,563 @@
+[gd_scene format=3 uid="uid://ble5picdee2ko"]
+
+[ext_resource type="Texture2D" uid="uid://bfol7b877nf5s" path="res://Assets/art/Untitled-removebg-preview (1).png" id="1_m83d1"]
+[ext_resource type="Script" uid="uid://c0dpsilh23pbw" path="res://Assets/scripts/player.gd" id="1_mu2sb"]
+[ext_resource type="Texture2D" uid="uid://e5rp28o7xqis" path="res://Assets/art/Untitled3-removebg-preview.png" id="3_u0c63"]
+[ext_resource type="Texture2D" uid="uid://cirl0s7y1e4m0" path="res://Assets/art/shoot.png" id="4_cotsb"]
+[ext_resource type="FontFile" uid="uid://cjifjqf4obyfa" path="res://Assets/fonts/Tenada.ttf" id="5_jmfp3"]
+[ext_resource type="Script" uid="uid://ddl86mcepk5fr" path="res://Assets/scripts/timer_game.gd" id="5_mxejd"]
+[ext_resource type="AudioStream" uid="uid://b67lt72h0uljy" path="res://Assets/audio/uniquecreativeaudio-sad-or-uneasy-situation-instrumental-171061.mp3" id="7_55uqi"]
+[ext_resource type="AudioStream" uid="uid://bq5d4oh5nckit" path="res://Assets/audio/hita.wav" id="8_fxivp"]
+[ext_resource type="AudioStream" uid="uid://ie8fnk7oaolu" path="res://Assets/audio/Shoot2.wav" id="9_fdq5b"]
+[ext_resource type="AudioStream" uid="uid://du15h5p4e64d5" path="res://Assets/audio/Blip12.wav" id="10_g1dnh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_napqi"]
+radius = 108.16654
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m83d1"]
+radius = 120.01666
+
+[sub_resource type="Animation" id="Animation_cotsb"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("shooter:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("shooter:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("shooter/Untitled45RemovebgPreview2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("shooter/CollisionShape2D:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_mxejd"]
+resource_name = "shoot"
+length = 0.46666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.46666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("shooter:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.46666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("shooter:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.46666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(6000, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("shooter/Untitled45RemovebgPreview2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.46666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("shooter/CollisionShape2D:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.46666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jmfp3"]
+_data = {
+&"RESET": SubResource("Animation_cotsb"),
+&"shoot": SubResource("Animation_mxejd")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cotsb"]
+size = Vector2(101.551834, 196.5517)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cotsb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mxejd"]
+font = ExtResource("5_jmfp3")
+font_size = 30
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0.16565639, 0.16565642, 0.16565639, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cgafi"]
+bg_color = Color(0.8503372, 0.85033715, 0.8503369, 0.5568628)
+corner_radius_top_left = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_55uqi"]
+bg_color = Color(0.8503372, 0.85033715, 0.8503369, 0.5568628)
+corner_radius_top_left = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jmfp3"]
+bg_color = Color(0.44162303, 0.44162303, 0.4416229, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="LabelSettings" id="LabelSettings_jmfp3"]
+font = ExtResource("5_jmfp3")
+font_size = 35
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0.16565639, 0.16565642, 0.16565639, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cgafi"]
+font = ExtResource("5_jmfp3")
+font_size = 44
+font_color = Color(0.49354547, 0.49354553, 0.49354553, 1)
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0.16565639, 0.16565642, 0.16565639, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6eauj"]
+font = ExtResource("5_jmfp3")
+font_size = 35
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0.16565639, 0.16565642, 0.16565639, 1)
+
+[node name="player" type="CharacterBody2D" unique_id=1370026183 groups=["player"]]
+scale = Vector2(0.29, 0.29)
+script = ExtResource("1_mu2sb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1566075956]
+position = Vector2(100, -5)
+texture = ExtResource("1_m83d1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1527366084]
+shape = SubResource("CircleShape2D_napqi")
+debug_color = Color(0.5058824, 1, 0.4745098, 0.09019608)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1970641211]
+light_mask = 3
+visibility_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1793928201]
+shape = SubResource("CircleShape2D_m83d1")
+debug_color = Color(0.7176471, 0.12941177, 0, 0.105882354)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=582523017]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(1293.103, 248.276)
+rotation = -0.02617994
+scale = Vector2(5, 4.6)
+color = Color(1, 1, 1, 0.49019608)
+energy = 6.1
+texture = ExtResource("3_u0c63")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=872490795]
+libraries/ = SubResource("AnimationLibrary_jmfp3")
+
+[node name="shooter" type="Area2D" parent="." unique_id=127699139]
+visible = false
+
+[node name="Untitled45RemovebgPreview2" type="Sprite2D" parent="shooter" unique_id=1821704222]
+visible = false
+position = Vector2(155.17242, -20.689655)
+rotation = -0.02617994
+scale = Vector2(0.35000002, 0.35000002)
+texture = ExtResource("4_cotsb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="shooter" unique_id=2009896757]
+visible = false
+position = Vector2(178.36218, -1.7241408)
+scale = Vector2(1.0000004, 1.0000004)
+shape = SubResource("RectangleShape2D_cotsb")
+
+[node name="Timer" type="Timer" parent="." unique_id=1616033418]
+wait_time = 2.0
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1443022466]
+process_mode = 3
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=53653885]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_cotsb")
+metadata/_edit_use_anchors_ = true
+
+[node name="timer game" type="Label" parent="CanvasLayer/Panel" unique_id=665252174]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.019097222
+anchor_top = 0.021604938
+anchor_right = -0.019097222
+anchor_bottom = 0.021604938
+offset_left = 990.0
+offset_top = 29.0
+offset_right = 1109.0
+offset_bottom = 81.0
+text = "time : 0"
+label_settings = SubResource("LabelSettings_mxejd")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("5_mxejd")
+metadata/_edit_use_anchors_ = true
+
+[node name="potint" type="Label" parent="CanvasLayer/Panel" unique_id=652410068]
+layout_mode = 0
+offset_left = 968.0
+offset_top = 192.0
+offset_right = 1091.0
+offset_bottom = 223.0
+text = "killes : 0"
+label_settings = SubResource("LabelSettings_mxejd")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="health" type="Label" parent="CanvasLayer/Panel" unique_id=26685687]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 233.0
+offset_bottom = 95.0
+text = "health = 10"
+label_settings = SubResource("LabelSettings_mxejd")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="shoot timer" type="Label" parent="CanvasLayer/Panel" unique_id=1421725680]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 192.0
+offset_right = 215.0
+offset_bottom = 223.0
+text = "can shoot"
+label_settings = SubResource("LabelSettings_mxejd")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="game timer" type="Timer" parent="CanvasLayer/Panel" unique_id=588268226]
+autostart = true
+
+[node name="Button" type="Button" parent="CanvasLayer/Panel" unique_id=1949958508]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="restart2" type="Button" parent="CanvasLayer/Panel" unique_id=1094318344]
+layout_mode = 0
+offset_left = 1032.0
+offset_top = 616.0
+offset_right = 1144.0
+offset_bottom = 656.0
+theme_override_fonts/font = ExtResource("5_jmfp3")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/focus = SubResource("StyleBoxFlat_cgafi")
+text = "Restart"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="pused" type="Button" parent="CanvasLayer/Panel" unique_id=1266461438]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -20.0
+offset_bottom = 12.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_jmfp3")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_55uqi")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_55uqi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_55uqi")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_55uqi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_55uqi")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_55uqi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_55uqi")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_55uqi")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_55uqi")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_55uqi")
+theme_override_styles/focus = SubResource("StyleBoxFlat_55uqi")
+text = "Stop "
+icon_alignment = 1
+
+[node name="home2" type="Button" parent="CanvasLayer/Panel" unique_id=2013024320]
+layout_mode = 0
+offset_left = 912.0
+offset_top = 616.0
+offset_right = 1024.0
+offset_bottom = 656.0
+theme_override_fonts/font = ExtResource("5_jmfp3")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/focus = SubResource("StyleBoxFlat_cgafi")
+text = "HOME"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="quik2" type="Button" parent="CanvasLayer/Panel" unique_id=625901250]
+layout_mode = 0
+offset_left = 792.0
+offset_top = 616.0
+offset_right = 904.0
+offset_bottom = 656.0
+theme_override_fonts/font = ExtResource("5_jmfp3")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/focus = SubResource("StyleBoxFlat_cgafi")
+text = "EXIT"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="lose" type="Panel" parent="CanvasLayer" unique_id=1144486581]
+process_mode = 3
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -250.0
+offset_right = 250.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jmfp3")
+
+[node name="killes" type="Label" parent="CanvasLayer/lose" unique_id=531856304]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 206.0
+offset_right = 321.0
+offset_bottom = 242.0
+text = "killes : 5"
+label_settings = SubResource("LabelSettings_jmfp3")
+
+[node name="lose label" type="Label" parent="CanvasLayer/lose" unique_id=671327343]
+layout_mode = 0
+offset_left = 146.0
+offset_top = 54.0
+offset_right = 359.0
+offset_bottom = 98.0
+text = "YOU LOSE"
+label_settings = SubResource("LabelSettings_cgafi")
+
+[node name="time" type="Label" parent="CanvasLayer/lose" unique_id=305097955]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 118.0
+offset_right = 313.0
+offset_bottom = 154.0
+text = "Time : 5"
+label_settings = SubResource("LabelSettings_6eauj")
+
+[node name="restart" type="Button" parent="CanvasLayer/lose" unique_id=1390972290]
+layout_mode = 0
+offset_left = 298.0
+offset_top = 286.0
+offset_right = 434.0
+offset_bottom = 334.0
+theme_override_fonts/font = ExtResource("5_jmfp3")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/focus = SubResource("StyleBoxFlat_cgafi")
+text = "Restart"
+icon_alignment = 1
+
+[node name="home" type="Button" parent="CanvasLayer/lose" unique_id=2139340372]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 350.0
+offset_right = 322.0
+offset_bottom = 398.0
+theme_override_fonts/font = ExtResource("5_jmfp3")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/focus = SubResource("StyleBoxFlat_cgafi")
+text = "HOME"
+icon_alignment = 1
+
+[node name="quik" type="Button" parent="CanvasLayer/lose" unique_id=1064188689]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 414.0
+offset_right = 210.0
+offset_bottom = 462.0
+theme_override_fonts/font = ExtResource("5_jmfp3")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_cgafi")
+theme_override_styles/focus = SubResource("StyleBoxFlat_cgafi")
+text = "EXIT"
+icon_alignment = 1
+
+[node name="lose" type="AudioStreamPlayer" parent="CanvasLayer/lose" unique_id=1331327209]
+stream = ExtResource("7_55uqi")
+parameters/looping = true
+
+[node name="hit" type="AudioStreamPlayer" parent="." unique_id=328362596]
+stream = ExtResource("8_fxivp")
+
+[node name="shoot" type="AudioStreamPlayer" parent="." unique_id=1536351392]
+stream = ExtResource("9_fdq5b")
+
+[node name="click" type="AudioStreamPlayer" parent="." unique_id=671961382]
+stream = ExtResource("10_g1dnh")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="shooter" to="." method="_on_shooter_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="CanvasLayer/Panel/game timer" to="CanvasLayer/Panel/timer game" method="_on_game_timer_timeout"]
+[connection signal="pressed" from="CanvasLayer/Panel/restart2" to="." method="_on_restart_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/Panel/pused" to="." method="_on_pused_pressed"]
+[connection signal="pressed" from="CanvasLayer/Panel/home2" to="." method="_on_home_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/Panel/quik2" to="." method="_on_quik_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/lose/restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/lose/home" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="CanvasLayer/lose/quik" to="." method="_on_quik_pressed"]

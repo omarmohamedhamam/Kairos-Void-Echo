@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cdaa0tpeyrffg"]
+
+[ext_resource type="PackedScene" uid="uid://ble5picdee2ko" path="res://Assets/scene/player.tscn" id="1_ywp4n"]
+[ext_resource type="PackedScene" uid="uid://dt1slkadi0nb1" path="res://Assets/scene/enemy.tscn" id="2_kg5ot"]
+[ext_resource type="Script" uid="uid://mqal4dc0m56r" path="res://Assets/scripts/enemy_spawner.gd" id="3_kljhi"]
+[ext_resource type="AudioStream" uid="uid://bo6atnfyayrew" path="res://Assets/audio/xtremefreddy-game-music-loop-19-153393.mp3" id="4_txr51"]
+[ext_resource type="Script" uid="uid://djnpn46eu27nh" path="res://Assets/scripts/camera_2d.gd" id="5_e481i"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kljhi"]
+
+[sub_resource type="Gradient" id="Gradient_ywp4n"]
+offsets = PackedFloat32Array(0.6491935)
+colors = PackedColorArray(0.015398995, 0.015398999, 0.015398998, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kg5ot"]
+gradient = SubResource("Gradient_ywp4n")
+
+[sub_resource type="SphereMesh" id="SphereMesh_ywp4n"]
+
+[sub_resource type="Gradient" id="Gradient_kg5ot"]
+offsets = PackedFloat32Array(0.5927419)
+colors = PackedColorArray(0.7316106, 0.73161054, 0.73161054, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kljhi"]
+gradient = SubResource("Gradient_kg5ot")
+
+[node name="world" type="Node2D" unique_id=1163993533]
+
+[node name="Panel" type="Panel" parent="." unique_id=404212244]
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_kljhi")
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1512250879]
+light_mask = 2
+visibility_layer = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -117.0
+offset_top = -103.0
+offset_right = 80.0
+offset_bottom = 111.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_kg5ot")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Panel" unique_id=1974671203]
+position = Vector2(576, 324)
+scale = Vector2(650, 650)
+mesh = SubResource("SphereMesh_ywp4n")
+texture = SubResource("GradientTexture2D_kljhi")
+
+[node name="player2" parent="." unique_id=1370026183 instance=ExtResource("1_ywp4n")]
+position = Vector2(576, 324)
+
+[node name="enemy" parent="." unique_id=1139479945 instance=ExtResource("2_kg5ot")]
+position = Vector2(-1443.9999, -555.99994)
+
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=333920301]
+script = ExtResource("3_kljhi")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=812629093]
+stream = ExtResource("4_txr51")
+autoplay = true
+parameters/looping = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1395419421 groups=["camera"]]
+position = Vector2(576, 324)
+script = ExtResource("5_e481i")
